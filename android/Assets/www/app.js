@@ -2699,8 +2699,12 @@ async function loadQqFolders() {
   }
   window._qqFolders = r.list || [];
   const favN = window._qqFolders.filter(x => x.kind === 'fav').length;
+  const ownN = window._qqFolders.length - favN;
+  /* 「收藏 0 个」要把话说全：用户会以为程序漏了他的收藏，
+   * 实际多是这个 QQ 号在网页端确实没有收藏的歌单（账号里只有自建清单一类）。
+   * 所以这里把两个来源的数字都报出来，让用户能自己判断是"真没有"还是"读失败"。 */
   $('#qqFavSub').textContent = r.list.length
-    ? ('共 ' + r.list.length + ' 个歌单' + (favN ? '（其中收藏 ' + favN + ' 个）' : '')
+    ? ('共 ' + r.list.length + ' 个歌单（自建 ' + ownN + ' / 收藏 ' + favN + '）'
       + ' · 点开查看全部歌曲（会员/付费曲目可能无法播放）')
     : '账号下没有歌单';
   if (!r.list.length) { grid.innerHTML = '<div class="empty">这个 QQ 账号下还没有歌单</div>'; return; }
