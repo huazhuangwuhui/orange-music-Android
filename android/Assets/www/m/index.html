@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14100d">
+<title>橙汁音乐</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M34 17c2-8 10-11 17-10-1 8-8 14-17 12z' fill='%2359c66b'/%3E%3Ccircle cx='32' cy='37' r='21' fill='%23ff8a3d'/%3E%3Cellipse cx='24' cy='29' rx='7' ry='4.5' fill='%23fff' opacity='.4' transform='rotate(-32 24 29)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ 图标符号表 ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.6"/><path d="m20.6 20.6-4.2-4.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-1.8a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4V21"/><circle cx="12" cy="7" r="3.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.2a.9.9 0 0 1 1.37-.77l9.9 7.03a.9.9 0 0 1 0 1.54l-9.9 7.03A.9.9 0 0 1 7.5 18.3z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="4" width="3.6" height="16" rx="1.2"/><rect x="13.4" y="4" width="3.6" height="16" rx="1.2"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z"/><path d="M5 19V5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11.2 10.2h1v4.2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 2 4 4-4 4"/><path d="m18 14 4 4-4 4"/><path d="M2 18h1.9a4 4 0 0 0 3.3-1.7l5.4-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.9a4 4 0 0 1 3.4 1.9"/><path d="M22 18h-6a4 4 0 0 1-3.3-1.8l-.4-.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.7 9.7 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.7 9.7 0 0 1-6.7-2.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-lyric" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 10h16"/><path d="M4 15h11"/><path d="M4 20h8"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-source" viewBox="0 0 24 24"><path d="M4 7h9M4 12h13M4 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+  <symbol id="i-hd" viewBox="0 0 24 24"><path d="M3 8v8"/><path d="M7 8v8"/><path d="M3 12h4"/><path d="M11 8v8h2.5a2.5 2.5 0 0 0 0-8H11z"/><path d="M17 8h4"/><path d="M19 8v8"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4"/><circle cx="12" cy="15" r="1.6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-add-list" viewBox="0 0 24 24"><path d="M3 6h11"/><path d="M3 12h11"/><path d="M3 18h7"/><path d="M17 13v6"/><path d="M14 16h6"/></symbol>
+  <symbol id="i-trash-sm" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="czOrange" x1="0" y1="0" x2="0.85" y2="1">
+        <stop offset="0" stop-color="#ffc061"/><stop offset="0.5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#f4681c"/>
+      </linearGradient>
+      <linearGradient id="czLeaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7edb8b"/><stop offset="1" stop-color="#3fa85a"/>
+      </linearGradient>
+    </defs>
+    <path d="M33 18c2-9 11-13 19-11-1 9-9 16-19 14z" fill="url(#czLeaf)"/>
+    <path d="M33 20c0-4 1-7 3-10" fill="none" stroke="#7a5a2e" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="32" cy="38" r="22" fill="url(#czOrange)"/>
+    <path d="M32 18a20 20 0 0 1 14 5.6" fill="none" stroke="#ffd89a" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    <ellipse cx="23" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-34 23 28)"/>
+    <g fill="#ffe0a8" opacity=".9">
+      <circle cx="25" cy="34" r="1.5"/><circle cx="30" cy="31" r="1.3"/><circle cx="36" cy="33" r="1.6"/>
+      <circle cx="41" cy="38" r="1.3"/><circle cx="34" cy="40" r="1.4"/><circle cx="27" cy="42" r="1.5"/>
+      <circle cx="39" cy="45" r="1.3"/><circle cx="30" cy="48" r="1.2"/>
+    </g>
+    <path d="M32 20v36M20 27l24 22M44 27 20 49" stroke="#fff" stroke-width="1.6" opacity=".22" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ============ 应用 ============ -->
+<div class="app" id="app">
+
+  <!-- 全局氛围光：随当前封面取色，给玻璃面板提供可透过的底色 -->
+  <div class="ambient" aria-hidden="true"><div class="ambient-glow"></div></div>
+
+  <!-- 页面容器 -->
+  <div class="pages" id="pages">
+    <!-- 发现页 -->
+    <section class="page active" id="page-home">
+      <header class="home-head">
+        <div class="brand"><svg class="brand-mark"><use href="#i-brand"/></svg><div><div class="brand-name">橙汁音乐</div><div class="brand-sub">每天一杯好音乐</div></div></div>
+        <button class="head-avatar" id="btnUser"><svg class="ico"><use href="#i-user"/></svg></button>
+      </header>
+      <div class="home-scroll" id="homeScroll">
+        <button class="hero-search" id="heroSearch"><svg class="ico"><use href="#i-search"/></svg><span>搜索歌曲、歌手</span></button>
+
+        <div class="section">
+          <div class="sec-head"><h2>为你推荐</h2><button class="sec-act" id="recRefresh"><svg class="ico"><use href="#i-refresh"/></svg>换一批</button></div>
+          <div class="rec-track" id="recTrack"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-item" data-go="favorite"><span class="qi-ico like"><svg class="ico"><use href="#i-heart"/></svg></span><span>我喜欢的</span></button>
+          <button class="quick-item" data-go="history"><span class="qi-ico hist"><svg class="ico"><use href="#i-history"/></svg></span><span>最近播放</span></button>
+          <button class="quick-item" id="quickRandom"><span class="qi-ico rand"><svg class="ico"><use href="#i-shuffle"/></svg></span><span>随便听听</span></button>
+        </div>
+
+        <div class="section rank-section">
+          <div class="sec-head"><h2>热门榜单</h2><button class="sec-act" id="rankRefresh"><svg class="ico"><use href="#i-refresh"/></svg>换一批</button></div>
+          <div class="rank-sticky" id="rankSticky"><div class="src-tabs" id="rankTabs"><button class="active" data-src="bili">推荐</button><button data-src="nc">网易云</button><button data-src="qq">QQ音乐</button></div></div>
+          <div class="rank-list" id="rankList"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+          <div class="rank-more" id="rankMore"><button id="rankMoreBtn">加载更多</button></div>
+        </div>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- 搜索页 -->
+    <section class="page" id="page-search">
+      <header class="sub-head">
+        <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
+        <div class="search-box"><svg class="ico"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="搜索歌曲、歌手" autocomplete="off" enterkeyhint="search"><button class="clear-btn" id="searchClear"><svg class="ico"><use href="#i-x"/></svg></button></div>
+      </header>
+      <div class="src-tabs search-src" id="searchSrc"><button class="active" data-src="bili">B站</button><button data-src="nc">网易云</button><button data-src="qq">QQ音乐</button></div>
+      <div class="src-tabs search-kind" id="searchKind"><button class="active" data-kind="song">歌曲</button><button data-kind="playlist">歌单</button><button data-kind="artist">歌手</button></div>
+      <div class="page-scroll" id="searchScroll">
+        <div class="hot-words" id="hotWords"></div>
+        <div class="result-list" id="searchList"></div>
+        <div class="search-more" id="searchMore"></div>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- 列表页（我喜欢的 / 最近播放） -->
+    <section class="page" id="page-list">
+      <header class="sub-head"><button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button><div class="sub-title" id="listTitle">我喜欢的</div><button class="icon-btn" id="listClear" title="清空"><svg class="ico"><use href="#i-trash"/></svg></button></header>
+      <div class="page-scroll"><div class="result-list" id="listContent"></div><div class="bottom-space"></div></div>
+    </section>
+
+    <!-- 我的页 -->
+    <section class="page" id="page-mine">
+      <header class="home-head"><div class="brand"><svg class="brand-mark"><use href="#i-brand"/></svg><div><div class="brand-name">我的音乐</div><div class="brand-sub">数据仅保存在本机</div></div></div></header>
+      <div class="page-scroll">
+        <div class="profile-card"><div class="profile-avatar" id="profileAvatar"><svg class="ico"><use href="#i-user"/></svg></div><div><div class="profile-name" id="profileName">未登录</div><div class="profile-tip" id="profileTip">登录可同步歌单</div></div><button class="login-btn" id="btnLogin">登录</button></div>
+        <div class="mine-grid">
+          <button class="mine-item" data-go="favorite"><span class="mi-num" id="mineFavNum">0</span><span>我喜欢的</span></button>
+          <button class="mine-item" data-go="history"><span class="mi-num" id="mineHistNum">0</span><span>最近播放</span></button>
+        </div>
+        <div class="setting-title">我的歌单</div>
+        <div class="mine-menu" id="playlistMenu">
+          <button id="btnNewPlaylist"><svg class="ico"><use href="#i-plus"/></svg>新建歌单<span class="arrow">›</span></button>
+        </div>
+        <div class="pl-chips" id="playlistChips"></div>
+        <div class="setting-title">更多</div>
+        <div class="mine-menu">
+          <button id="mineRandom"><svg class="ico"><use href="#i-shuffle"/></svg>随便听听<span class="arrow">›</span></button>
+          <button id="mineRefresh"><svg class="ico"><use href="#i-refresh"/></svg>刷新首页推荐<span class="arrow">›</span></button>
+          <button id="mineDaily"><svg class="ico"><use href="#i-calendar"/></svg>每日推荐<span class="arrow">›</span></button>
+        </div>
+        <div class="setting-title">偏好设置</div>
+        <div class="mine-menu setting-menu">
+          <button id="settingTheme"><svg class="ico"><use href="#i-theme"/></svg><span class="set-label">外观主题</span><span class="set-val" id="themeVal">深色</span><span class="arrow">›</span></button>
+          <button id="settingSource"><svg class="ico"><use href="#i-source"/></svg><span class="set-label">推荐音源</span><span class="set-val" id="sourceVal">三源</span><span class="arrow">›</span></button>
+          <button id="settingQuality"><svg class="ico"><use href="#i-hd"/></svg><span class="set-label">音质偏好</span><span class="set-val" id="qualityVal">极高</span><span class="arrow">›</span></button>
+          <button id="settingUpdate"><svg class="ico"><use href="#i-update"/></svg><span class="set-label">检查更新</span><span class="set-val" id="updateVal">检查版本</span><span class="arrow">›</span></button>
+        </div>
+        <div class="version-tip" id="versionTip">橙汁音乐 · 安卓版</div>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- 歌单详情页 -->
+    <section class="page" id="page-playlist">
+      <header class="sub-head">
+        <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
+        <div class="sub-title" id="plTitle">歌单</div>
+        <button class="icon-btn" id="plEdit"><svg class="ico"><use href="#i-more"/></svg></button>
+      </header>
+      <div class="pl-hero" id="plHero"></div>
+      <div class="page-scroll"><div class="result-list" id="plSongs"></div><div class="bottom-space"></div></div>
+    </section>
+
+    <!-- 评论页 -->
+    <section class="page" id="page-comments">
+      <header class="sub-head">
+        <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
+        <div class="sub-title">评论</div>
+        <span class="cm-count" id="cmCount"></span>
+      </header>
+      <div class="page-scroll"><div class="cm-list" id="cmList"></div><div class="bottom-space"></div></div>
+    </section>
+  </div>
+
+  <!-- 迷你播放条 -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-progress" id="miniProgress"><span id="miniProgressFill"></span></div>
+    <div class="mini-cover" id="miniCover"><svg class="ico"><use href="#i-music" xlink:href="#i-music"/></svg><img id="miniCoverImg" alt=""></div>
+    <div class="mini-info"><div class="mini-title" id="miniTitle">还没有播放的歌曲</div><div class="mini-artist" id="miniArtist">选一首歌开始吧</div></div>
+    <button class="mini-like" id="miniLike"><svg class="ico"><use href="#i-heart"/></svg></button>
+    <button class="mini-play" id="miniPlay"><svg class="ico"><use href="#i-play"/></svg></button>
+    <button class="mini-list" id="miniList"><svg class="ico"><use href="#i-list"/></svg></button>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-page="home"><svg class="ico"><use href="#i-home"/></svg><span>发现</span></button>
+    <button class="tab" data-page="search"><svg class="ico"><use href="#i-search"/></svg><span>搜索</span></button>
+    <button class="tab" data-page="mine"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></button>
+  </nav>
+
+  <!-- 全屏播放页 -->
+  <div class="player-sheet" id="playerSheet">
+    <div class="player-bg" id="playerBg"></div>
+    <div class="player-top">
+      <button class="icon-btn" id="playerClose"><svg class="ico"><use href="#i-down"/></svg></button>
+      <div class="player-top-title"><div class="ptt-name" id="pttName">正在播放</div><div class="ptt-sub" id="pttSub">—</div></div>
+      <button class="icon-btn" id="playerMore"><svg class="ico"><use href="#i-more"/></svg></button>
+    </div>
+    <div class="player-body" id="playerBody">
+      <div class="cover-wrap" id="coverWrap"><div class="cover-disc" id="coverDisc"><img id="playerCover" alt=""></div></div>
+      <div class="player-lyric" id="playerLyric"><div class="lyric-scroll" id="lyricScroll"></div></div>
+    </div>
+    <div class="player-controls">
+      <div class="seek"><span class="seek-t" id="seekCur">00:00</span><input type="range" id="seekBar" min="0" max="1000" value="0"><span class="seek-t" id="seekDur">00:00</span></div>
+      <div class="ctrl-row">
+        <button class="ctrl" id="btnMode"><svg class="ico"><use href="#i-repeat"/></svg></button>
+        <button class="ctrl big" id="btnPrev"><svg class="ico"><use href="#i-prev"/></svg></button>
+        <button class="ctrl play-main" id="btnPlay"><svg class="ico"><use href="#i-play"/></svg></button>
+        <button class="ctrl big" id="btnNext"><svg class="ico"><use href="#i-next"/></svg></button>
+        <button class="ctrl" id="btnFav"><svg class="ico"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="ctrl-sub">
+        <button class="ctrl-sm" id="btnSpeed"><svg class="ico"><use href="#i-gauge"/></svg><span id="speedVal">1.0x</span></button>
+        <button class="ctrl-sm" id="btnSleep"><svg class="ico"><use href="#i-timer"/></svg><span id="sleepVal">定时</span></button>
+        <button class="ctrl-sm" id="btnAddPl"><svg class="ico"><use href="#i-add-list"/></svg><span>收藏到歌单</span></button>
+      </div>
+      <div class="player-foot"><span id="qualityTag"></span><span id="sourceTag"></span></div>
+    </div>
+  </div>
+
+  <!-- 播放队列抽屉 -->
+  <div class="sheet-mask" id="queueMask"></div>
+  <div class="queue-sheet" id="queueSheet">
+    <div class="queue-head"><div><b>播放队列</b><span id="queueCount"></span></div><button class="icon-btn" id="queueClose"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="queue-list" id="queueList"></div>
+  </div>
+
+  <!-- 登录弹窗 -->
+  <div class="sheet-mask" id="loginMask"></div>
+  <div class="login-sheet" id="loginSheet">
+    <div class="queue-head"><div><b>登录</b></div><button class="icon-btn" id="loginClose"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="login-tabs" id="loginTabs"><button class="active" data-src="nc">网易云</button><button data-src="qq">QQ音乐</button><button data-src="bili">B站</button></div>
+    <div class="login-status" id="loginStatus"></div>
+    <div class="login-body" id="loginBody"></div>
+  </div>
+
+  <!-- 通用弹窗（输入 / 选择 / 确认） -->
+  <div class="dlg-mask" id="dlgMask"></div>
+  <div class="dlg" id="dlg">
+    <div class="dlg-title" id="dlgTitle"></div>
+    <div class="dlg-body" id="dlgBody"></div>
+    <div class="dlg-acts" id="dlgActs"></div>
+  </div>
+
+  <!-- 提示 -->
+  <div class="toast" id="toast"></div>
+  <!-- 启动遮罩 -->
+  <div class="boot" id="boot"><svg class="boot-logo"><use href="#i-brand"/></svg><div class="boot-text">正在准备音乐…</div></div>
+</div>
+
+<audio id="audio" preload="none"></audio>
+<script src="app.js"></script>
+</body>
+</html>

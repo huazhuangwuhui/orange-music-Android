@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与前端深色主题保持同一个底色，避免启动瞬间闪白 -->
+    <color name="cz_bg">#13100D</color>
+    <color name="cz_bg_soft">#1E1813</color>
+    <color name="cz_accent">#FF8A3D</color>
+    <color name="ic_launcher_background">#FFB067</color>
+
+    <style name="CzTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cz_bg</item>
+        <item name="android:colorBackground">@color/cz_bg</item>
+        <item name="android:statusBarColor">@color/cz_bg</item>
+        <item name="android:navigationBarColor">@color/cz_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/cz_accent</item>
+    </style>
+
+    <!-- 登录页用同一个主题，但状态栏稍微亮一点，让用户看清这是一个独立的窗口 -->
+    <style name="CzLoginTheme" parent="CzTheme">
+        <item name="android:statusBarColor">@color/cz_bg_soft</item>
+    </style>
+</resources>

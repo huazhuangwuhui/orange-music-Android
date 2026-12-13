@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <!-- Android 8.0：覆盖在用机型的绝大多数，同时拿到 NotificationChannel / adaptive icon 等能力 -->
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <RootNamespace>OrangeJuiceMusic.Android</RootNamespace>
+    <AssemblyName>OrangeJuiceMusic.Android</AssemblyName>
+    <ApplicationId>cn.chengzhi.orangejuicemusic</ApplicationId>
+    <ApplicationVersion>11</ApplicationVersion>
+    <ApplicationDisplayVersion>1.11.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+
+    <!-- 引擎源码是逐个显式引入的，关掉默认通配避免重复 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <Product>橙汁音乐</Product>
+    <Company>橙汁音乐</Company>
+    <AssemblyVersion>1.11.0.0</AssemblyVersion>
+    <FileVersion>1.11.0.0</FileVersion>
+
+    <!-- 引擎大量使用强类型代码，SDK 级裁剪即可；
+         激进裁剪会把 System.Text.Json 的元数据剪掉，表现为接口返回空对象 -->
+    <TrimMode>partial</TrimMode>
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+  </PropertyGroup>
+
+  <!-- 引擎本体：与 Windows 版共用同一份源码，签名与接口实现逐字节相同。
+       BrowserBridge 依赖 Windows 的 WMI 与外部 Chromium，安卓端由 AndroidWebViewBridge 取代。 -->
+  <ItemGroup>
+    <Compile Include="..\src\Engine\**\*.cs"
+             Exclude="..\src\Engine\BrowserBridge.cs;..\src\obj\**\*.cs;..\src\bin\**\*.cs" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <!-- 前端界面：与 Windows 版同一份 engine/src，首次启动解压到私有目录供引擎静态服务 -->
+  <ItemGroup>
+    <AndroidAsset Include="Assets\www\**" />
+    <AndroidResource Include="Resources\**\*" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,275 @@
+/* ==========================================================================
+   移动端适配（手机竖屏 / 窄屏）
+
+   桌面版是「212px 侧栏 + 内容 + 悬浮播放条」的三段式。
+   手机屏宽只有 360~430dp，必须换成另一套结构：
+
+     侧栏  →  左侧抽屉（汉堡按钮 / 左滑拉出）
+     顶栏  →  汉堡 + 搜索 + 主题，隐藏"前进"
+     播放条 →  两行紧凑（上排封面歌名 + 播放，下排细进度条），次要控件收进详情页
+     详情/歌词页 → 全屏
+
+   只在 max-width:760px 生效，桌面端完全不受影响。
+   ========================================================================== */
+
+/* 汉堡按钮由 mobile.js 在所有屏宽下注入，但只有窄屏才显示；
+   桌面端必须彻底隐藏，否则顶栏会莫名多一个按钮。
+   nav-scrim 同理：桌面上若留着，它会挡住页面的指针事件。 */
+.cz-burger,
+.nav-scrim { display: none; }
+
+@media (max-width: 760px) {
+
+  /* ---------- 基础：整页不再滚动，各区块内部滚动 ---------- */
+  html, body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  .app {
+    display: block;                  /* 单列，避免窄屏下的网格轨道计算 */
+    height: 100dvh;
+    padding-bottom: 0;
+  }
+
+  /* ---------- 侧栏 → 抽屉 ---------- */
+  /* 用 left 而不是 transform：部分厂商 WebView（实测华为）对
+     position:fixed + translateX(百分比) 的组合处理不一致，
+     会出现「明明该在屏幕外却盖住内容」的问题。left 走的是普通布局，
+     所有版本都稳。 */
+  .sidebar {
+    position: fixed;
+    top: 0; bottom: 0;
+    left: -82vw;
+    z-index: 70;
+    width: 80vw;
+    max-width: 306px;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: left .26s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: 18px 0 46px rgba(0, 0, 0, .5);
+    border-right: 1px solid var(--line);
+  }
+  .app.nav-open .sidebar { left: 0; }
+
+  .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(0, 0, 0, .52);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+  .app.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
+
+  /* 抽屉里每项做得更好点按 */
+  .nav-item { min-height: 42px; }
+  .nav { padding: 4px 8px 14px; }
+
+  /* ---------- 主区 ---------- */
+  .main {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .topbar {
+    height: calc(52px + env(safe-area-inset-top, 0px));
+    flex: 0 0 calc(52px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 10px 0;
+    gap: 8px;
+  }
+  .top-left { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+  .round-btn { width: 34px; height: 34px; }
+  /* 手机上有系统返回键，顶栏的「前进/后退」纯占地方：隐藏后搜索框能宽一倍 */
+  #btnBack, #btnForward { display: none; }
+
+  .search-wrap { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .search-wrap input { height: 36px; font-size: 13px; padding: 0 34px 0 36px; }
+  .search-wrap input::placeholder { font-size: 12.5px; }
+  .top-right { flex: 0 0 auto; margin: 0; }
+
+  /* 搜索建议在手机上最多占屏幕四成，否则会把结果列表整个盖住 */
+  .suggest-panel {
+    top: 40px;
+    max-height: 44vh;
+    border-radius: 12px;
+  }
+  .sg-item { min-height: 42px; }
+
+  /* 汉堡按钮：由 mobile.js 注入，桌面端不显示 */
+  .cz-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    flex: 0 0 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+  }
+  .cz-burger:active { background: var(--hover, rgba(255, 255, 255, .08)); }
+  .cz-burger svg { width: 21px; height: 21px; }
+
+  /* ---------- 内容区 ---------- */
+  .content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 12px calc(94px + env(safe-area-inset-bottom, 0px));
+  }
+  #content { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+
+  .page-head { flex-wrap: wrap; gap: 8px; }
+  .page-head h2 { font-size: 19px; }
+
+  /* 首屏欢迎语：「Hi，来一杯橙汁」+ 副标题在窄屏会被挤成两行，
+     改成主标题一行、副标题另起一行 */
+  .dr-head { margin: 16px 0 11px; gap: 8px; }
+  .dr-title { font-size: 17.5px; flex-wrap: wrap; gap: 0; }
+  .dr-sub { flex-basis: 100%; font-size: 11.5px; margin-top: 2px; }
+  .dr-head-right { gap: 8px; }
+  .dr-head-right .btn { font-size: 12px; }
+
+  /* 卡片网格：手机上 3 列（桌面是 2 列大卡，手机屏宽放不下） */
+  .playlist-grid,
+  .folder-grid {
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+    gap: 10px;
+  }
+
+  /* 歌曲列表的列标题（序号/专辑/时长…）在手机上挤成一团，直接不显示 */
+  .row-head { display: none; }
+
+  /* 今日推荐横排：卡片窄一点，一屏露出 2 张半，暗示可滑 */
+  .dr-row { grid-auto-columns: 148px; gap: 10px; }
+  .dr-card-main { grid-column: span 2; min-height: 132px; }
+  .dr-card-big { font-size: 17px; }
+  .dr-card-main .dr-card-cover { flex: 0 0 118px; }
+  /* 触屏没有 hover，翻页按钮改为常驻半透明，否则用户不知道能翻 */
+  .dr-nav {
+    opacity: .55 !important;
+    pointer-events: auto !important;
+    width: 30px;
+  }
+  .dr-nav.is-off { opacity: 0 !important; pointer-events: none !important; }
+
+  /* ---------- 播放条：两行紧凑 ---------- */
+  .player {
+    left: 0; right: 0; bottom: 0;
+    height: auto;
+    padding: 8px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border-left: 0; border-right: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "song ctrl"
+      "prog prog";
+    gap: 5px 8px;
+    align-items: center;
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, .38);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+  .p-song { grid-area: song; display: flex; align-items: center; gap: 9px; min-width: 0; }
+  /* 选择器要写到 .p-song .p-cover：styles.css 里播放条 v2 用的就是两级，
+     只写 .p-cover 压不住，手机上封面还是 56px、播放条会变高 */
+  .p-song .p-cover { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 8px; }
+  .p-title { font-size: 12.5px; }
+  .p-artist { font-size: 10.5px; margin-top: 0; }
+  /* 收藏/评论/MV/下载在手机上太挤，收进播放详情页 */
+  .p-song .p-actions { display: none; }
+
+  .p-center { display: contents; }        /* 让控件与进度条分别落到父网格 */
+  .p-controls { grid-area: ctrl; gap: 2px; }
+  #btnMode { display: none; }
+  /* 音量交给系统音量键；静音按钮也一起去掉，否则这行挤成四个图标 */
+  .p-controls #volume, .p-controls .p-gap, .p-controls #btnVol { display: none; }
+  .play-btn { width: 38px; height: 38px; }
+  .play-btn .ico { width: 19px; height: 19px; }
+
+  .p-progress {
+    grid-area: prog;
+    width: 100%;
+    gap: 8px;
+    height: 18px;                          /* 给手指留出可点高度，视觉上仍是细条 */
+  }
+  .p-progress .time { font-size: 10px; min-width: 30px; }
+  .p-progress input[type=range] { height: 4px; }
+
+  .p-right { display: none; }             /* 音量/音效/品质/队列：手机上用系统音量 + 详情页 */
+
+  /* 播放条在手机上高度自适应（不是 --player-h 的 100px），内容区留白要跟着收 */
+  .app { padding-bottom: 74px; }
+
+  /* ---------- 浮层：详情页 / 歌词页 / 队列 ---------- */
+  .lyric-page { inset: 0 !important; }
+
+  .lyric-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: calc(52px + env(safe-area-inset-top, 0px)) 18px 90px;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .lyric-left { max-width: 260px; margin: 0 auto; width: 100%; }
+  .lyric-cover { max-width: 240px; border-radius: 14px; }
+  .lyric-main { text-align: center; align-items: center; }
+  .lyric-title { font-size: 19px; text-align: center; }
+  .lyric-artist { font-size: 12.5px; text-align: center; }
+  .lyric-right { text-align: center; max-height: 42vh; }
+  .lyric-line { font-size: 15.5px; line-height: 1.7; padding: 6px 10px; text-align: center; }
+  .lyric-line.active { font-size: 17.5px; }
+
+  .drawer {
+    width: auto;
+    left: 0; right: 0;
+    top: auto;
+    bottom: 0;
+    max-height: 68vh;
+    border-left: 0;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    border-top: 1px solid var(--line);
+    transform: translateY(103%);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .drawer.show { transform: none; }
+  .drawer-body { height: auto; max-height: calc(68vh - 56px); }
+
+  .modal {
+    width: calc(100vw - 40px);
+    max-width: 380px;
+    padding: 22px;
+    max-height: 82dvh;
+    overflow-y: auto;
+  }
+  .modal-mask { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+
+  /* 触屏上 hover 效果没有意义，去掉位移避免点击后"卡住" */
+  .dr-card:hover { transform: none; }
+  .song:hover { background: none; }
+
+  /* 让点按有反馈 */
+  .nav-item:active,
+  .icon-btn:active,
+  .round-btn:active { opacity: .7; }
+}
+
+/* 超窄屏（<=360dp）再收一档 */
+@media (max-width: 360px) {
+  .dr-row { grid-auto-columns: 132px; }
+  .p-title { font-size: 12px; }
+  .playlist-grid, .folder-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}
