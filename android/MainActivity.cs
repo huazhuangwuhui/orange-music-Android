@@ -107,6 +107,14 @@ namespace OrangeJuiceMusic.Android
             _web.SetBackgroundColor(Color.ParseColor("#17110D"));
             // 允许 Chrome DevTools 调试（chrome://inspect），排查界面问题必需
             WebView.SetWebContentsDebuggingEnabled(true);
+
+            // 数据持久化：歌单/收藏/队列镜像到 app 私有目录，
+            // 否则升级重装会清空 WebView 的 localStorage
+            try { _web.AddJavascriptInterface(new CzStore(this), "czStore"); }
+            catch (Exception ex) { AppLog.Write("czStore 注册失败: " + ex.Message); }
+            // 应用内更新：多镜像分片下载 + PackageInstaller 装包（见 CzUpdater.cs）
+            try { _web.AddJavascriptInterface(new CzUpdater(this), "czUpdate"); }
+            catch (Exception ex) { AppLog.Write("czUpdate 注册失败: " + ex.Message); }
         }
 
         /* ---------------- 启动 ---------------- */

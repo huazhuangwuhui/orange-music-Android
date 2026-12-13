@@ -47,14 +47,19 @@ namespace OrangeJuiceMusic.Android
         private static string _destPath = "";
         private static long _knownTotal = -1;
 
-        // 镜像前缀：{0} 会被替换成原始 GitHub 下载地址。
-        // 直连 objects.githubusercontent.com 在国内实测只有 40KB/s 左右，
-        // 23MB 要下 9 分钟；这几个反代实测能到 70KB/s 以上，先测速再挑最快的。
+        // 镜像前缀：{0} 替换成原始 GitHub 下载地址。
+        //
+        // 2026-12-13 实测（23.3MB 包，国内线路）：
+        //   直连 objects.githubusercontent.com → 0 B/s（完全不通）
+        //   gh-proxy.com 单连接            → 35 KB/s
+        //   gh-proxy.com 4 片并行          → 峰值 800 KB/s，均速 400 KB/s 左右
+        //   （8 片反而容易被免费代理限流，实测后期掉到 0，故用 4 片）
+        //   其它镜像（ghfast/ghp.ci/moeyy）→ 不通
+        // 所以顺序按实测速度排，测速那段会再挑一次最快的。
         private static readonly string[] Mirrors =
         {
-            "{0}",                                        // 直连兜底
-            "https://gh-proxy.com/{0}",
-            "https://ghproxy.net/{0}",
+            "https://gh-proxy.com/{0}",   // 实测最快，主用
+            "{0}",                        // 直连兜底
         };
 
         private static readonly HttpClient Http = CreateClient();
@@ -141,38 +146,48 @@ namespace OrangeJuiceMusic.Android
         /// </summary>
         private async Task DownloadAsync(string rawUrl)
         {
+            AppLog.Write("update: DownloadAsync 进入");
             try
             {
-                // 1) 探测：每个镜像要 256KB，看谁快
-                var cands = new List<(string baseUrl, long measure)> { (rawUrl, 0) };
+                // 1) 探测：每个镜像要 128KB，看谁快。
+                // 刻意串行：Android 上 Task.WhenAll 容易因 ThreadPool 不足卡住，
+                // 3 个镜像串行探测总共也就几百毫秒。
+                // 只探测镜像，不探测直连：国内直连 objects.githubusercontent.com
+                // 基本是 30 秒超时，白等一整个超时窗口用户就以为卡死了。
+                // 直连只作为最后兜底（镜像全挂时用）。
+                var cands = new List<string>();
                 foreach (var m in Mirrors)
                 {
+                    if (m == "{0}") continue;
                     var u = string.Format(m, rawUrl);
-                    if (u == rawUrl) continue;
-                    cands.Add((u, 0));
+                    if (!cands.Contains(u)) cands.Add(u);
                 }
 
-                var probes = await Task.WhenAll(cands.Select(async c =>
+                AppLog.Write("update: 开始探测，候选 " + cands.Count + " 个");
+                string primary = rawUrl;
+                string primaryTemplate = "{0}";
+                long bestBps = 0;
+                foreach (var c in cands)
                 {
                     var sw = System.Diagnostics.Stopwatch.StartNew();
                     try
                     {
-                        using var req = new HttpRequestMessage(HttpMethod.Get, c.baseUrl);
-                        req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 262143);
-                        using var r = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
-                        if (!r.IsSuccessStatusCode) return (c.baseUrl, 0L);
+                        using var cts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(8));
+                        using var req = new HttpRequestMessage(HttpMethod.Get, c);
+                        req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 131071);
+                        using var r = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, cts.Token);
+                        if (!r.IsSuccessStatusCode) { AppLog.Write("update: 探测 " + Short(c) + " HTTP " + (int)r.StatusCode); continue; }
                         var buf = await r.Content.ReadAsByteArrayAsync();
                         sw.Stop();
                         var bps = sw.Elapsed.TotalSeconds > 0 ? (long)(buf.Length / sw.Elapsed.TotalSeconds) : 0;
-                        AppLog.Write("update: 镜像 " + Short(c.baseUrl) + " → " + (bps / 1024) + " KB/s");
-                        return (c.baseUrl, bps);
+                        AppLog.Write("update: 探测 " + Short(c) + " → " + (bps / 1024) + " KB/s");
+                        if (bps > bestBps) { bestBps = bps; primary = c; primaryTemplate = Mirrors.FirstOrDefault(mm => string.Format(mm, rawUrl) == c) ?? "{0}"; }
                     }
-                    catch { return (c.baseUrl, 0L); }
-                }));
-
-                var ordered = probes.OrderByDescending(x => x.Item2).ToList();
-                var primary = ordered[0].Item2 > 0 ? ordered[0].baseUrl : rawUrl;
-                AppLog.Write("update: 选用 " + Short(primary));
+                    catch (Exception pe) { AppLog.Write("update: 探测 " + Short(c) + " 失败 " + pe.Message); }
+                }
+                // 全部镜像都探测失败才退回直连
+                if (bestBps <= 0) { primary = rawUrl; primaryTemplate = "{0}"; AppLog.Write("update: 镜像全不可用，退回直连"); }
+                AppLog.Write("update: 选用 " + Short(primary) + " (" + (bestBps / 1024) + " KB/s)");
 
                 // 2) 若总量未知，先取一次 HEAD/range 拿长度
                 if (_total <= 0)
@@ -207,7 +222,7 @@ namespace OrangeJuiceMusic.Android
                         var start = i * partSize;
                         var end = (i == Parts - 1) ? total - 1 : start + partSize - 1;
                         var idx = i;
-                        tasks.Add(Task.Run(() => DownloadPartAsync(primary, fs, start, end)));
+                        tasks.Add(Task.Run(() => DownloadPartAsync(rawUrl, primaryTemplate, fs, start, end)));
                     }
                     await Task.WhenAll(tasks);
                     fs.Flush(); fs.Close();
@@ -225,17 +240,22 @@ namespace OrangeJuiceMusic.Android
 
         private static string Short(string u) => u.Length > 46 ? u.Substring(0, 46) + "…" : u;
 
-        private async Task DownloadPartAsync(string url, FileStream fs, long start, long end)
+        /// <param name="rawUrl">GitHub 原始地址（未加镜像前缀）</param>
+        /// <param name="primaryTemplate">测速选中的镜像模板，如 "https://gh-proxy.com/{0}"</param>
+        private async Task DownloadPartAsync(string rawUrl, string primaryTemplate, FileStream fs, long start, long end)
         {
-            // 单片失败就换镜像重试，不要整包重下
-            foreach (var m in Mirrors)
+            // 单片失败就换镜像重试，不要整包重下。
+            // 注意：这里必须拿 rawUrl 重新套前缀，不能拿已套过前缀的地址再套一次
+            // （踩过：变成 ghproxy.net/gh-proxy.com/https://github.com/... 直接 403）。
+            var tmpls = new List<string> { primaryTemplate };
+            foreach (var m in Mirrors) if (m != primaryTemplate) tmpls.Add(m);
+
+            foreach (var m in tmpls)
             {
-                var tryUrl = string.Format(m, url);
-                if (m == "{0}") tryUrl = url;
-                if (tryUrl != url && m != "{0}") { /* 已是镜像前缀 */ }
+                var tryUrl = (m == "{0}") ? rawUrl : string.Format(m, rawUrl);
                 try
                 {
-                    using var req = new HttpRequestMessage(HttpMethod.Get, tryUrl == "{0}" ? url : tryUrl);
+                    using var req = new HttpRequestMessage(HttpMethod.Get, tryUrl);
                     req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(start, end);
                     using var r = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead);
                     r.EnsureSuccessStatusCode();
