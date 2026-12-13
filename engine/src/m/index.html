@@ -10,10 +10,24 @@
 </head>
 <body>
 
+<!-- ============ 启动屏 ============
+     盖在最上层，等首页数据就位后淡出。做一个呼吸感的品牌亮相，
+     比纯黑闪一下体面得多；不依赖原生 drawable，改起来也方便。 -->
+<div class="boot" id="boot">
+  <div class="boot-glow"></div>
+  <div class="boot-mark"><svg class="brand-mark"><use href="#i-brand"/></svg></div>
+  <div class="boot-name">橙汁音乐</div>
+  <div class="boot-sub">每天一杯好音乐</div>
+  <div class="boot-bar"><span></span></div>
+</div>
+
 <!-- ============ 图标符号表 ============ -->
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.6"/><path d="m20.6 20.6-4.2-4.2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9.5a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 14h2.6v2.6H14zM18.4 14H21v2.6h-2.6zM14 18.4h2.6V21H14zM18.4 18.4H21V21h-2.6z"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-1.8a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4V21"/><circle cx="12" cy="7" r="3.8"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.2a.9.9 0 0 1 1.37-.77l9.9 7.03a.9.9 0 0 1 0 1.54l-9.9 7.03A.9.9 0 0 1 7.5 18.3z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="4" width="3.6" height="16" rx="1.2"/><rect x="13.4" y="4" width="3.6" height="16" rx="1.2"/></symbol>
@@ -32,6 +46,10 @@
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.7 9.7 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.7 9.7 0 0 1-6.7-2.7L3 16"/><path d="M3 21v-5h5"/></symbol>
   <symbol id="i-lyric" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 10h16"/><path d="M4 15h11"/><path d="M4 20h8"/></symbol>
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v5l3.2 1.9"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5v-11A1.5 1.5 0 0 1 6.5 6H11"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2 2 0 0 0-2 2v9.5"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
   <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-source" viewBox="0 0 24 24"><path d="M4 7h9M4 12h13M4 17h9"/><circle cx="18" cy="7" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
   <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.7"/><path d="M20 5v6h-6"/></symbol>
@@ -43,26 +61,32 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
   <symbol id="i-add-list" viewBox="0 0 24 24"><path d="M3 6h11"/><path d="M3 12h11"/><path d="M3 18h7"/><path d="M17 13v6"/><path d="M14 16h6"/></symbol>
   <symbol id="i-trash-sm" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/></symbol>
+  <!-- 应用标记：圆环 + 声波柱，抽象、克制、无卡通感。
+       用等宽竖条表示"声波"，中间高两边低，构成一个上扬的菱形轮廓；
+       外面套一个断口圆环，暗示唱片与旋转。整体靠渐变给金属质感。 -->
   <symbol id="i-brand" viewBox="0 0 64 64">
     <defs>
-      <linearGradient id="czOrange" x1="0" y1="0" x2="0.85" y2="1">
-        <stop offset="0" stop-color="#ffc061"/><stop offset="0.5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#f4681c"/>
+      <linearGradient id="czMark" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="#ffd795"/>
+        <stop offset="0.5" stop-color="#ff9d3f"/>
+        <stop offset="1" stop-color="#e8701a"/>
       </linearGradient>
-      <linearGradient id="czLeaf" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#7edb8b"/><stop offset="1" stop-color="#3fa85a"/>
+      <linearGradient id="czRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffdca8"/>
+        <stop offset="1" stop-color="#d9691a"/>
       </linearGradient>
     </defs>
-    <path d="M33 18c2-9 11-13 19-11-1 9-9 16-19 14z" fill="url(#czLeaf)"/>
-    <path d="M33 20c0-4 1-7 3-10" fill="none" stroke="#7a5a2e" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="32" cy="38" r="22" fill="url(#czOrange)"/>
-    <path d="M32 18a20 20 0 0 1 14 5.6" fill="none" stroke="#ffd89a" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-    <ellipse cx="23" cy="28" rx="7" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-34 23 28)"/>
-    <g fill="#ffe0a8" opacity=".9">
-      <circle cx="25" cy="34" r="1.5"/><circle cx="30" cy="31" r="1.3"/><circle cx="36" cy="33" r="1.6"/>
-      <circle cx="41" cy="38" r="1.3"/><circle cx="34" cy="40" r="1.4"/><circle cx="27" cy="42" r="1.5"/>
-      <circle cx="39" cy="45" r="1.3"/><circle cx="30" cy="48" r="1.2"/>
+    <!-- 断口圆环：-50° 起，留 70° 缺口在右上方，像唱片边缘的高光 */
+    <circle cx="32" cy="32" r="23" fill="none" stroke="url(#czRing)" stroke-width="4"
+            stroke-linecap="round" stroke-dasharray="118 26" transform="rotate(-58 32 32)"/>
+    <!-- 声波柱：5 根，等比递增再递减，形成稳定的对称节奏 -->
+    <g fill="url(#czMark)" stroke="none">
+      <rect x="18.2" y="28.4" width="4.4" height="7.2" rx="2.2"/>
+      <rect x="25.1" y="23.6" width="4.4" height="16.8" rx="2.2"/>
+      <rect x="32.0" y="18.8" width="4.4" height="26.4" rx="2.2"/>
+      <rect x="38.9" y="23.6" width="4.4" height="16.8" rx="2.2"/>
+      <rect x="45.8" y="28.4" width="4.4" height="7.2" rx="2.2"/>
     </g>
-    <path d="M32 20v36M20 27l24 22M44 27 20 49" stroke="#fff" stroke-width="1.6" opacity=".22" stroke-linecap="round"/>
   </symbol>
 </svg>
 
@@ -78,7 +102,7 @@
     <section class="page active" id="page-home">
       <header class="home-head">
         <div class="brand"><svg class="brand-mark"><use href="#i-brand"/></svg><div><div class="brand-name">橙汁音乐</div><div class="brand-sub">每天一杯好音乐</div></div></div>
-        <button class="head-avatar" id="btnUser"><svg class="ico"><use href="#i-user"/></svg></button>
+        <button class="head-avatar" id="btnUser"><svg class="ico"><use href="#i-qr"/></svg></button>
       </header>
       <div class="home-scroll" id="homeScroll">
         <button class="hero-search" id="heroSearch"><svg class="ico"><use href="#i-search"/></svg><span>搜索歌曲、歌手</span></button>
@@ -110,7 +134,7 @@
         <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
         <div class="search-box"><svg class="ico"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="搜索歌曲、歌手" autocomplete="off" enterkeyhint="search"><button class="clear-btn" id="searchClear"><svg class="ico"><use href="#i-x"/></svg></button></div>
       </header>
-      <div class="src-tabs search-src" id="searchSrc"><button class="active" data-src="bili">B站</button><button data-src="nc">网易云</button><button data-src="qq">QQ音乐</button></div>
+      <div class="src-tabs search-src" id="searchSrc"><button class="active" data-src="qq">QQ音乐</button><button data-src="nc">网易云</button><button data-src="bili">B站</button></div>
       <div class="src-tabs search-kind" id="searchKind"><button class="active" data-kind="song">歌曲</button><button data-kind="playlist">歌单</button><button data-kind="artist">歌手</button></div>
       <div class="page-scroll" id="searchScroll">
         <div class="hot-words" id="hotWords"></div>
@@ -126,35 +150,88 @@
       <div class="page-scroll"><div class="result-list" id="listContent"></div><div class="bottom-space"></div></div>
     </section>
 
-    <!-- 我的页 -->
+    <!-- 我的页：做成发现页那种卡片流，内容只有歌单。
+         去掉顶部账号栏（登录入口在「设置」里），去掉随便听听/刷新/每日推荐，
+         歌单按来源分类：本地 / 网易云 / QQ音乐（与 PC 端一致）。 -->
     <section class="page" id="page-mine">
-      <header class="home-head"><div class="brand"><svg class="brand-mark"><use href="#i-brand"/></svg><div><div class="brand-name">我的音乐</div><div class="brand-sub">数据仅保存在本机</div></div></div></header>
+      <header class="home-head">
+        <div class="brand"><svg class="brand-mark"><use href="#i-brand"/></svg><div><div class="brand-name">我的音乐</div><div class="brand-sub">歌单都在这里</div></div></div>
+        <button class="head-avatar" id="btnUser2"><svg class="ico"><use href="#i-user"/></svg></button>
+      </header>
       <div class="page-scroll">
-        <div class="profile-card"><div class="profile-avatar" id="profileAvatar"><svg class="ico"><use href="#i-user"/></svg></div><div><div class="profile-name" id="profileName">未登录</div><div class="profile-tip" id="profileTip">登录可同步歌单</div></div><button class="login-btn" id="btnLogin">登录</button></div>
-        <div class="mine-grid">
-          <button class="mine-item" data-go="favorite"><span class="mi-num" id="mineFavNum">0</span><span>我喜欢的</span></button>
-          <button class="mine-item" data-go="history"><span class="mi-num" id="mineHistNum">0</span><span>最近播放</span></button>
+        <!-- 我喜欢的 / 最近播放：两个大卡 -->
+        <div class="mine-hero">
+          <button class="mine-card fav" data-go="favorite">
+            <div class="mc-ico"><svg class="ico"><use href="#i-heart"/></svg></div>
+            <div class="mc-body"><div class="mc-name">我喜欢的</div><div class="mc-num"><b id="mineFavNum">0</b> 首</div></div>
+          </button>
+          <button class="mine-card hist" data-go="history">
+            <div class="mc-ico"><svg class="ico"><use href="#i-history"/></svg></div>
+            <div class="mc-body"><div class="mc-name">最近播放</div><div class="mc-num"><b id="mineHistNum">0</b> 首</div></div>
+          </button>
         </div>
-        <div class="setting-title">我的歌单</div>
-        <div class="mine-menu" id="playlistMenu">
-          <button id="btnNewPlaylist"><svg class="ico"><use href="#i-plus"/></svg>新建歌单<span class="arrow">›</span></button>
+
+        <!-- 来源筛选：和 PC 端同一套分类 -->
+        <div class="pl-filter" id="plFilter">
+          <button class="pl-f on" data-f="all">全部</button>
+          <button class="pl-f" data-f="local">本地歌单</button>
+          <button class="pl-f" data-f="netease">网易云</button>
+          <button class="pl-f" data-f="qq">QQ音乐</button>
         </div>
-        <div class="pl-chips" id="playlistChips"></div>
-        <div class="setting-title">更多</div>
-        <div class="mine-menu">
-          <button id="mineRandom"><svg class="ico"><use href="#i-shuffle"/></svg>随便听听<span class="arrow">›</span></button>
-          <button id="mineRefresh"><svg class="ico"><use href="#i-refresh"/></svg>刷新首页推荐<span class="arrow">›</span></button>
-          <button id="mineDaily"><svg class="ico"><use href="#i-calendar"/></svg>每日推荐<span class="arrow">›</span></button>
+
+        <!-- 操作入口 -->
+        <div class="mine-acts">
+          <button class="ma-btn" id="btnNewPlaylist"><svg class="ico"><use href="#i-plus"/></svg>新建歌单</button>
+          <button class="ma-btn" id="btnImportPlaylist"><svg class="ico"><use href="#i-import"/></svg>导入歌单</button>
         </div>
-        <div class="setting-title">偏好设置</div>
-        <div class="mine-menu setting-menu">
-          <button id="settingTheme"><svg class="ico"><use href="#i-theme"/></svg><span class="set-label">外观主题</span><span class="set-val" id="themeVal">深色</span><span class="arrow">›</span></button>
-          <button id="settingSource"><svg class="ico"><use href="#i-source"/></svg><span class="set-label">推荐音源</span><span class="set-val" id="sourceVal">三源</span><span class="arrow">›</span></button>
-          <button id="settingQuality"><svg class="ico"><use href="#i-hd"/></svg><span class="set-label">音质偏好</span><span class="set-val" id="qualityVal">极高</span><span class="arrow">›</span></button>
-          <button id="settingUpdate"><svg class="ico"><use href="#i-update"/></svg><span class="set-label">检查更新</span><span class="set-val" id="updateVal">检查版本</span><span class="arrow">›</span></button>
-        </div>
-        <div class="version-tip" id="versionTip">橙汁音乐 · 安卓版</div>
+
+        <div class="pl-grid" id="plGrid"></div>
         <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- 设置页（底部栏第三项） -->
+    <section class="page" id="page-settings">
+      <header class="home-head"><div class="brand"><div><div class="brand-name">设置</div><div class="brand-sub">偏好与关于</div></div></div></header>
+      <div class="page-scroll">
+        <div class="setting-group-title">外观</div>
+        <div class="mine-menu setting-menu">
+          <button id="setTheme2"><svg class="ico"><use href="#i-theme"/></svg><span class="set-label">外观主题</span><span class="set-val" id="themeVal2">深色</span><span class="arrow">›</span></button>
+        </div>
+        <div class="setting-group-title">播放</div>
+        <div class="mine-menu setting-menu">
+          <button id="setSource2"><svg class="ico"><use href="#i-source"/></svg><span class="set-label">推荐音源</span><span class="set-val" id="sourceVal2">三源</span><span class="arrow">›</span></button>
+          <button id="setQuality2"><svg class="ico"><use href="#i-hd"/></svg><span class="set-label">音质偏好</span><span class="set-val" id="qualityVal2">极高</span><span class="arrow">›</span></button>
+          <button id="setSpeed2"><svg class="ico"><use href="#i-gauge"/></svg><span class="set-label">播放速度</span><span class="set-val" id="speedVal2">1.0x</span><span class="arrow">›</span></button>
+        </div>
+        <div class="setting-group-title">账号</div>
+        <div class="mine-menu setting-menu">
+          <button id="setLogin2"><svg class="ico"><use href="#i-user"/></svg><span class="set-label">账号登录</span><span class="set-val" id="loginVal2">未登录</span><span class="arrow">›</span></button>
+          <button id="setLogout2"><svg class="ico"><use href="#i-x"/></svg><span class="set-label">退出全部账号</span><span class="arrow">›</span></button>
+        </div>
+        <div class="setting-group-title">关于</div>
+        <div class="mine-menu setting-menu">
+          <button id="setUpdate2"><svg class="ico"><use href="#i-update"/></svg><span class="set-label">检查更新</span><span class="set-val" id="updateVal2">检查版本</span><span class="arrow">›</span></button>
+        </div>
+        <div class="version-tip" id="versionTip2">橙汁音乐 · 安卓版</div>
+        <div class="bottom-space"></div>
+      </div>
+    </section>
+
+    <!-- 导入歌单页 -->
+    <section class="page" id="page-import">
+      <header class="sub-head">
+        <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
+        <div class="sub-title" id="impTitle">导入歌单</div>
+        <button class="imp-src-btn" id="impSwitch">切源</button>
+        <!-- 全选放在右上角：一进页面就能看到，不用先滚到底 -->
+        <button class="imp-all-top" id="impAll">全选</button>
+      </header>
+      <div class="imp-tip" id="impTip">选择一个歌单导入到本机</div>
+      <div class="page-scroll"><div class="imp-list" id="impList"></div><div class="bottom-space"></div></div>
+      <div class="imp-bar" id="impBar">
+        <span class="imp-sel" id="impSel">已选 0 个</span>
+        <button class="imp-do" id="impDo">导入</button>
       </div>
     </section>
 
@@ -170,14 +247,6 @@
     </section>
 
     <!-- 评论页 -->
-    <section class="page" id="page-comments">
-      <header class="sub-head">
-        <button class="icon-btn" data-back><svg class="ico"><use href="#i-back"/></svg></button>
-        <div class="sub-title">评论</div>
-        <span class="cm-count" id="cmCount"></span>
-      </header>
-      <div class="page-scroll"><div class="cm-list" id="cmList"></div><div class="bottom-space"></div></div>
-    </section>
   </div>
 
   <!-- 迷你播放条 -->
@@ -193,8 +262,8 @@
   <!-- 底部导航 -->
   <nav class="tabbar" id="tabbar">
     <button class="tab active" data-page="home"><svg class="ico"><use href="#i-home"/></svg><span>发现</span></button>
-    <button class="tab" data-page="search"><svg class="ico"><use href="#i-search"/></svg><span>搜索</span></button>
     <button class="tab" data-page="mine"><svg class="ico"><use href="#i-user"/></svg><span>我的</span></button>
+    <button class="tab" data-page="settings"><svg class="ico"><use href="#i-settings"/></svg><span>设置</span></button>
   </nav>
 
   <!-- 全屏播放页 -->
@@ -205,26 +274,75 @@
       <div class="player-top-title"><div class="ptt-name" id="pttName">正在播放</div><div class="ptt-sub" id="pttSub">—</div></div>
       <button class="icon-btn" id="playerMore"><svg class="ico"><use href="#i-more"/></svg></button>
     </div>
-    <div class="player-body" id="playerBody">
-      <div class="cover-wrap" id="coverWrap"><div class="cover-disc" id="coverDisc"><img id="playerCover" alt=""></div></div>
-      <div class="player-lyric" id="playerLyric"><div class="lyric-scroll" id="lyricScroll"></div></div>
+    <!-- 两页：封面页 / 歌词页。**只能点击切换，不响应滑动**（按需求定死）。
+         点封面进歌词，点歌词回封面；顶部小点也能点。 -->
+    <div class="player-swipe" id="playerSwipe">
+      <div class="pane-track" id="paneTrack">
+        <section class="pane pane-cover" id="paneCover">
+          <div class="cover-wrap" id="coverWrap" role="button"><div class="cover-disc" id="coverDisc"><img id="playerCover" alt=""></div></div>
+          <div class="cover-caption">
+            <div class="cc-title" id="ccTitle">—</div>
+            <div class="cc-artist" id="ccArtist">—</div>
+          </div>
+        </section>
+        <!-- 歌词页：全屏铺满，不做悬浮窗。
+             布局对标 QQ 音乐——左上曲名与制作信息，右上收藏/分享，
+             中间歌词，底部一排功能键（词/译/大小/播放）。 -->
+        <section class="pane pane-lyric" id="paneLyric">
+          <!-- 顶部：曲名居中，更多放右上角；爱心下移到歌词下方（与 QQ 音乐一致） -->
+          <div class="ly-top">
+            <div class="ly-title-wrap">
+              <div class="ly-title" id="lyTitle">—</div>
+              <div class="ly-meta" id="lpMeta">—</div>
+            </div>
+            <button class="ly-act ly-more" id="lyMore"><svg class="ico"><use href="#i-more"/></svg></button>
+          </div>
+          <div class="player-lyric" id="playerLyric"><div class="lyric-scroll" id="lyricScroll"></div></div>
+          <div class="ly-bar">
+            <button class="ly-b" id="lyFav"><svg class="ico"><use href="#i-heart"/></svg></button>
+            <button class="ly-b" id="lyToggleTrans"><span>译</span></button>
+            <button class="ly-b" id="lyFont"><span>字</span></button>
+            <button class="ly-b" id="lyOffset"><span>调</span></button>
+            <button class="ly-b play" id="lyPlay"><svg class="ico"><use href="#i-play"/></svg></button>
+          </div>
+        </section>
+      </div>
+      <div class="pane-dots" id="paneDots"><i class="on"></i><i></i></div>
     </div>
     <div class="player-controls">
-      <div class="seek"><span class="seek-t" id="seekCur">00:00</span><input type="range" id="seekBar" min="0" max="1000" value="0"><span class="seek-t" id="seekDur">00:00</span></div>
-      <div class="ctrl-row">
-        <button class="ctrl" id="btnMode"><svg class="ico"><use href="#i-repeat"/></svg></button>
-        <button class="ctrl big" id="btnPrev"><svg class="ico"><use href="#i-prev"/></svg></button>
-        <button class="ctrl play-main" id="btnPlay"><svg class="ico"><use href="#i-play"/></svg></button>
-        <button class="ctrl big" id="btnNext"><svg class="ico"><use href="#i-next"/></svg></button>
-        <button class="ctrl" id="btnFav"><svg class="ico"><use href="#i-heart"/></svg></button>
+      <!-- 进度条上方一排：收藏 / 评论 / 音效（低频功能不抢主控区的位置） -->
+      <!-- 上排：4 个低频功能均分整行宽度，与下排主控键左右对齐（同一套栅格感知） -->
+      <div class="ctrl-top">
+        <button class="ctrl-mini" id="btnFav"><svg class="ico"><use href="#i-heart"/></svg></button>
+        <button class="ctrl-mini cm-btn" id="btnCm"><svg class="ico"><use href="#i-comment"/></svg><i class="cm-badge" id="cmBadge"></i></button>
+        <button class="ctrl-mini" id="btnEffect"><svg class="ico"><use href="#i-gauge"/></svg></button>
+        <button class="ctrl-mini" id="btnDownload"><svg class="ico"><use href="#i-import"/></svg></button>
       </div>
-      <div class="ctrl-sub">
-        <button class="ctrl-sm" id="btnSpeed"><svg class="ico"><use href="#i-gauge"/></svg><span id="speedVal">1.0x</span></button>
-        <button class="ctrl-sm" id="btnSleep"><svg class="ico"><use href="#i-timer"/></svg><span id="sleepVal">定时</span></button>
-        <button class="ctrl-sm" id="btnAddPl"><svg class="ico"><use href="#i-add-list"/></svg><span>收藏到歌单</span></button>
+      <div class="seek"><span class="seek-t" id="seekCur">00:00</span><input type="range" id="seekBar" min="0" max="1000" value="0"><span class="seek-t" id="seekDur">00:00</span></div>
+      <!-- 主控区左右严格对称：左「顺序 + 上一首」，中间播放键，右「下一首 + 播放列表」 -->
+      <div class="ctrl-row">
+        <div class="ctrl-side">
+          <button class="ctrl" id="btnMode"><svg class="ico"><use href="#i-repeat"/></svg></button>
+          <button class="ctrl big" id="btnPrev"><svg class="ico"><use href="#i-prev"/></svg></button>
+        </div>
+        <button class="ctrl play-main" id="btnPlay"><svg class="ico"><use href="#i-play"/></svg></button>
+        <div class="ctrl-side">
+          <button class="ctrl big" id="btnNext"><svg class="ico"><use href="#i-next"/></svg></button>
+          <button class="ctrl" id="btnQueue"><svg class="ico"><use href="#i-list"/></svg></button>
+        </div>
       </div>
       <div class="player-foot"><span id="qualityTag"></span><span id="sourceTag"></span></div>
     </div>
+  <!-- 评论浮层：放在播放页内部，z-index 高于 player-sheet，
+       否则会被播放页（z-index 40）整个盖住，点了像没反应。 -->
+  <div class="cm-sheet" id="cmSheet">
+    <div class="cm-head">
+      <span class="cm-bar"></span>
+      <div class="cm-title">评论<span class="cm-num" id="cmCount"></span></div>
+      <button class="icon-btn cm-x" id="cmClose"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cm-scroll"><div class="cm-list" id="cmList"></div></div>
+  </div>
   </div>
 
   <!-- 播放队列抽屉 -->
@@ -246,6 +364,9 @@
   <!-- 通用弹窗（输入 / 选择 / 确认） -->
   <div class="dlg-mask" id="dlgMask"></div>
   <div class="dlg" id="dlg">
+    <div class="dlg-grab"></div>
+    <!-- 歌曲信息卡：小封面 + 曲名 + 歌手 + 右上角主操作（对应 QQ 音乐那张卡） -->
+    <div class="dlg-song" id="dlgSong"></div>
     <div class="dlg-title" id="dlgTitle"></div>
     <div class="dlg-body" id="dlgBody"></div>
     <div class="dlg-acts" id="dlgActs"></div>
@@ -254,7 +375,6 @@
   <!-- 提示 -->
   <div class="toast" id="toast"></div>
   <!-- 启动遮罩 -->
-  <div class="boot" id="boot"><svg class="boot-logo"><use href="#i-brand"/></svg><div class="boot-text">正在准备音乐…</div></div>
 </div>
 
 <audio id="audio" preload="none"></audio>

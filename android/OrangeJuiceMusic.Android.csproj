@@ -1,7 +1,31 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- 版本号唯一来源：仓库根目录的 version.txt。
+       之前这里手写成 1.11.0，而 version.txt 已经是 1.12.x，
+       结果 App 里显示 1.12.0.0、检查更新却按 1.11.0 比，永远算错。
+       现在构建时直接读文件，两边不可能再不一致。 -->
+  <PropertyGroup>
+    <CzVersionFile>$(MSBuildThisFileDirectory)..\version.txt</CzVersionFile>
+    <CzVersion Condition="Exists('$(CzVersionFile)')">$([System.IO.File]::ReadAllText('$(CzVersionFile)').Trim())</CzVersion>
+    <CzVersion Condition="'$(CzVersion)' == ''">1.0.0.0</CzVersion>
+    <!-- 拆成 major.minor.patch，供 versionCode 与程序集版本使用 -->
+    <CzMajor>$([System.Version]::Parse('$(CzVersion)').Major)</CzMajor>
+    <CzMinor>$([System.Version]::Parse('$(CzVersion)').Minor)</CzMinor>
+    <CzPatch>$([System.Version]::Parse('$(CzVersion)').Build)</CzPatch>
+    <!-- Android 的 versionCode 必须是递增整数：1.12.x → 11200 -->
+    <!-- versionCode 必须严格递增。原公式只算 Major*10000 + Minor*100，
+         patch 没参与：1.13.0~1.13.9 全是 11300，系统判定同版本，
+         应用内更新装完 versionName 都不变（踩过）。 -->
+    <CzVersionCode>$([MSBuild]::Add($([MSBuild]::Add($([MSBuild]::Multiply($(CzMajor),1000000)), $([MSBuild]::Multiply($(CzMinor),10000)))), $([MSBuild]::Multiply($(CzPatch),100))))</CzVersionCode>
+    <CzAssemblyVer>$(CzMajor).$(CzMinor).$(CzPatch).0</CzAssemblyVer>
+  </PropertyGroup>
+
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
+    <!-- .NET 11 默认 targetSdk=37（尚未定稿的超前版本），鸿蒙/EMUI 的兼容层跟不上，
+         安装阶段可能直接被拒。钉到 34（Android 14）：主流应用生态的档位，
+         运行期权限与前台服务行为都稳定，也不需要为 35+ 的强制边到边做额外适配。 -->
+    <AndroidTargetSdkVersion>34</AndroidTargetSdkVersion>
     <!-- Android 8.0：覆盖在用机型的绝大多数，同时拿到 NotificationChannel / adaptive icon 等能力 -->
     <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
     <OutputType>Exe</OutputType>
@@ -12,8 +36,17 @@
     <RootNamespace>OrangeJuiceMusic.Android</RootNamespace>
     <AssemblyName>OrangeJuiceMusic.Android</AssemblyName>
     <ApplicationId>cn.chengzhi.orangejuicemusic</ApplicationId>
-    <ApplicationVersion>11</ApplicationVersion>
-    <ApplicationDisplayVersion>1.11.0</ApplicationDisplayVersion>
+    <ApplicationVersion>$(CzVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(CzVersion)</ApplicationDisplayVersion>
+    <!-- ===== 多架构通用包 =====
+         RuntimeIdentifiers（复数）声明要装进同一个 APK 的所有 ABI：
+           arm64-v8a → 绝大多数真机（含麒麟/骁龙）
+           x86_64    → 模拟器与少数平板
+         AndroidCreatePackagePerAbi=false 是关键——设 true 会把每个架构拆成
+         独立的 split APK，那就不是「一个包通用」了。
+         系统安装时会按设备 CPU 自动挑选匹配的那份 .so。 -->
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidCreatePackagePerAbi>false</AndroidCreatePackagePerAbi>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
 
@@ -22,13 +55,19 @@
 
     <Product>橙汁音乐</Product>
     <Company>橙汁音乐</Company>
-    <AssemblyVersion>1.11.0.0</AssemblyVersion>
-    <FileVersion>1.11.0.0</FileVersion>
+    <AssemblyVersion>$(CzAssemblyVer)</AssemblyVersion>
+    <FileVersion>$(CzAssemblyVer)</FileVersion>
 
     <!-- 引擎大量使用强类型代码，SDK 级裁剪即可；
          激进裁剪会把 System.Text.Json 的元数据剪掉，表现为接口返回空对象 -->
     <TrimMode>partial</TrimMode>
     <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+
+    <!-- ===== 安装兼容性（华为/鸿蒙尤其敏感） =====
+         useLegacyPackaging=true：把 .so 以压缩形式打包，安装时由系统解压到 lib 目录。
+         这是最「老旧保守」的打包方式，兼容性最好——华为/鸿蒙对 .so 页对齐校验较严，
+         新版不压缩打包方式在部分机型上会被判为「CPU 不兼容」而拒绝安装。 -->
+    <AndroidUseLegacyPackaging>true</AndroidUseLegacyPackaging>
   </PropertyGroup>
 
   <!-- 引擎本体：与 Windows 版共用同一份源码，签名与接口实现逐字节相同。
